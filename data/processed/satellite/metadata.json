@@ -1,0 +1,36 @@
+{
+  "categories": {
+    "water_disaster": "Water_Disaster",
+    "fire_disaster": "Fire_Disaster",
+    "land_disaster": "Land_Disaster",
+    "human_damage": "Human_Damage",
+    "damaged_infrastructure": "Damaged_Infrastructure",
+    "non_damage": "Non_Damage"
+  },
+  "category_mapping": {
+    "water_disaster": "Water_Disaster",
+    "fire_disaster": "Fire_Disaster",
+    "land_disaster": "Land_Disaster",
+    "human_damage": "Human_Damage",
+    "damaged_infrastructure": "Damaged_Infrastructure",
+    "non_damage": "Non_Damage"
+  },
+  "label_encoder_classes": [
+    "damaged_infrastructure",
+    "fire_disaster",
+    "human_damage",
+    "land_disaster",
+    "non_damage",
+    "water_disaster"
+  ],
+  "img_size": [
+    224,
+    224
+  ],
+  "total_images": 4830,
+  "train_samples": 3477,
+  "val_samples": 387,
+  "test_samples": 966,
+  "num_classes": 6,
+  "max_samples_per_class": 1000
+}

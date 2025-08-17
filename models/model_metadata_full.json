@@ -1,0 +1,9 @@
+{
+  "best_model_name": "Random Forest",
+  "feature_count": 138,
+  "model_type": "RandomForestClassifier",
+  "training_date": "2025-08-17T21:40:29.200124",
+  "accuracy": "99.99%",
+  "f1_score": "99.99%",
+  "roc_auc": "100%"
+}

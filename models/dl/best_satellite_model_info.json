@@ -1,0 +1,10 @@
+{
+    "model_path": "models/dl/cnn_resnet_satellite.h5",
+    "model_type": "resnet",
+    "accuracy": 0.3282,
+    "input_shape": [224, 224, 3],
+    "num_classes": 6,
+    "class_names": ["Water", "Fire", "Land", "Human", "Infrastructure", "Non-Damage"],
+    "training_date": "2025-08-17",
+    "total_parameters": 24746758
+}
