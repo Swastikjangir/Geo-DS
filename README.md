@@ -1,303 +1,236 @@
-# 🌪️ Natural Disaster Prediction System
+# 🌪️ Geo-DS: Smart Disaster Prediction System
 
-A comprehensive machine learning system for predicting natural disasters and extreme weather conditions using meteorological data, social media analysis, and advanced feature engineering.
-
-## 🎯 Project Overview
-
-This project implements a complete end-to-end natural disaster prediction system that combines traditional machine learning with advanced feature engineering to predict extreme weather conditions. The system processes weather data, social media feeds, and disaster occurrence logs to provide real-time risk assessments.
-
-## 📊 Key Features
-
-- **Real-time Prediction**: Instant weather risk assessment with interactive dashboard
-- **Advanced ML Models**: Random Forest and Logistic Regression with 99.99% accuracy
-- **Feature Engineering**: 142 engineered features including time-series, rolling statistics, and interactions
-- **Interactive Dashboard**: Streamlit-based web application with real-time predictions
-- **Comprehensive Evaluation**: ROC-AUC of 1.0000 with detailed performance analysis
-- **Multi-modal Data**: Weather data, social media tweets, and disaster logs
-
-## 🏗️ Project Structure
-
-```
-Geo-DS/
-├── dashboard/                 # Streamlit dashboard application
-│   ├── app.py                # Main dashboard application
-│   ├── components/           # Dashboard components
-│   └── static/              # Static assets
-├── data/                     # Data storage
-│   ├── raw/                 # Raw datasets
-│   ├── processed/           # Processed datasets
-│   └── external/            # External data sources
-├── models/                   # Trained models
-│   ├── best_model.joblib    # Best performing model
-│   ├── scaler.joblib        # Feature scaler
-│   ├── feature_names.joblib # Feature names
-│   ├── ml/                  # Machine learning models
-│   ├── dl/                  # Deep learning models
-│   └── vectorizers/         # Text vectorizers
-├── notebooks/                # Jupyter notebooks
-│   ├── eda.ipynb           # Exploratory data analysis
-│   └── experiments.ipynb   # Model experiments
-├── reports/                  # Analysis reports
-│   └── figures/            # Generated visualizations
-├── src/                      # Source code
-│   ├── data_loader.py      # Data loading utilities
-│   ├── preprocessing.py    # Data preprocessing
-│   ├── feature_engineering.py # Feature engineering
-│   ├── train_ml.py         # ML model training
-│   ├── evaluate.py         # Model evaluation
-│   ├── utils.py            # Utility functions
-│   └── train_dl.py         # Deep learning training
-├── tests/                    # Test files
-├── requirements.txt          # Python dependencies
-└── README.md                # Project documentation
-```
+A comprehensive AI-powered system for predicting natural disasters using machine learning and deep learning techniques.
 
 ## 🚀 Quick Start
 
+### For Local Development
+```bash
+# Clone the repository
+git clone https://github.com/Swastikjangir/Geo-DS.git
+cd Geo-DS
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Setup models
+python download_models.py
+
+# Run the dashboard
+streamlit run streamlit_app.py
+```
+
+### For Streamlit Cloud Deployment
+1. Fork this repository
+2. Deploy on [Streamlit Cloud](https://share.streamlit.io)
+3. Set main file path to: `streamlit_app.py`
+4. The app will automatically setup models on first run
+
+## 🎯 Features
+
+### 📍 Location-Based Prediction
+- **10 Major Cities**: Sydney, New York, London, Tokyo, Mumbai, Miami, Los Angeles, Chicago, Toronto, Paris
+- **Real-time Weather Analysis**: Temperature, humidity, wind speed, pressure
+- **Interactive Risk Maps**: Visual risk assessment with Folium
+- **99.99% Accurate Predictions**: Based on trained RandomForest model
+
+### 🛰️ Satellite Image Detection
+- **CNN Classification**: 6 disaster categories (Water, Fire, Land, Human, Infrastructure, Non-Damage)
+- **ResNet Architecture**: 32.82% accuracy on satellite imagery
+- **Real-time Processing**: Upload and analyze satellite images instantly
+
+### 📊 Analytics Dashboard
+- **Model Performance Metrics**: Accuracy, F1-score, ROC-AUC
+- **Weather Trend Analysis**: Historical data visualization
+- **Data Insights**: Correlation matrices and statistical analysis
+
+### 🐦 Tweet Analysis
+- **Disaster Relevance Detection**: Classify tweets as disaster-related
+- **Sentiment Analysis**: Positive, negative, neutral sentiment
+- **Real-time Processing**: Instant analysis of social media content
+
+## 🏗️ Architecture
+
+### Machine Learning Pipeline
+- **Data Processing**: Pandas, NumPy, Scikit-learn
+- **Feature Engineering**: 138 engineered features
+- **Model**: RandomForest Classifier (99.99% accuracy)
+- **Evaluation**: Cross-validation, hyperparameter tuning
+
+### Deep Learning Pipeline
+- **Image Processing**: OpenCV, PIL
+- **CNN Architecture**: ResNet50V2 with transfer learning
+- **Data Augmentation**: ImageDataGenerator
+- **Model**: 6-class classification for satellite imagery
+
+### Dashboard
+- **Framework**: Streamlit
+- **Visualization**: Plotly, Folium
+- **NLP**: TextBlob for sentiment analysis
+- **Real-time**: Cached model loading with `@st.cache_resource`
+
+## 📁 Project Structure
+
+```
+Geo-DS/
+├── streamlit_app.py          # Main entry point for Streamlit Cloud
+├── dashboard/
+│   └── app.py               # Main dashboard application
+├── src/
+│   ├── data_loader.py       # Data loading utilities
+│   ├── preprocessing.py     # Data preprocessing
+│   ├── feature_engineering.py # Feature engineering
+│   ├── train_ml_full.py     # ML model training
+│   ├── train_dl.py          # CNN model training
+│   └── satellite_processor.py # Satellite image processing
+├── models/                  # Trained models (excluded from Git)
+├── data/                    # Data files (excluded from Git)
+├── reports/                 # Analysis reports
+├── requirements.txt         # Python dependencies
+├── packages.txt            # System dependencies
+├── download_models.py      # Model setup script
+└── setup_deployment.py     # Deployment setup
+```
+
+## 🔧 Setup Instructions
+
 ### Prerequisites
-
 - Python 3.8+
-- pip package manager
+- Git
+- Internet connection for model training
 
-### Installation
+### Installation Steps
 
-1. **Clone the repository**
+1. **Clone Repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/Swastikjangir/Geo-DS.git
    cd Geo-DS
    ```
 
-2. **Create virtual environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies**
+2. **Install Dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Run the dashboard**
+3. **Setup Models**
    ```bash
-   cd dashboard
-   streamlit run app.py
+   python download_models.py
    ```
 
-## 📈 Model Performance
+4. **Run Application**
+   ```bash
+   streamlit run streamlit_app.py
+   ```
 
-### Best Model Results (Random Forest)
-- **Accuracy**: 99.99%
-- **Precision**: 100.00%
-- **Recall**: 99.98%
-- **F1-Score**: 99.99%
-- **ROC-AUC**: 1.0000
+## 🌐 Deployment
 
-### Top 10 Most Important Features
-1. Humidity_rolling_min_1 (0.1999)
-2. Humidity_rolling_max_1 (0.1616)
-3. Humidity_rolling_mean_1 (0.1503)
-4. Humidity (0.1176)
-5. any_extreme (0.0752)
-6. Humidity_rolling_mean_3 (0.0747)
-7. Humidity_rolling_min_3 (0.0583)
-8. Humidity_rolling_max_3 (0.0400)
-9. Humidity_rolling_min_6 (0.0261)
-10. Humidity_lag_1 (0.0219)
+### Streamlit Cloud
+1. Fork this repository to your GitHub account
+2. Go to [share.streamlit.io](https://share.streamlit.io)
+3. Sign in with GitHub
+4. Click "New app"
+5. Select your forked repository
+6. Set main file path to: `streamlit_app.py`
+7. Click "Deploy!"
 
-## 🔧 Usage
-
-### 1. Data Pipeline
-
-```python
-from src.data_loader import DisasterDataLoader
-from src.preprocessing import DisasterDataPreprocessor
-
-# Load data
-loader = DisasterDataLoader()
-datasets = loader.load_all_datasets()
-
-# Preprocess data
-preprocessor = DisasterDataPreprocessor()
-weather_clean = preprocessor.clean_weather_data(datasets['weather'])
-```
-
-### 2. Feature Engineering
-
-```python
-from src.feature_engineering import DisasterFeatureEngineer
-
-# Create features
-engineer = DisasterFeatureEngineer()
-features = engineer.create_weather_features(weather_clean)
-```
-
-### 3. Model Training
-
-```python
-from src.train_ml import DisasterMLTrainer
-
-# Train models
-trainer = DisasterMLTrainer()
-results = trainer.train_all_models(X_features, y_target)
-```
-
-### 4. Model Evaluation
-
-```python
-from src.evaluate import DisasterModelEvaluator
-
-# Evaluate models
-evaluator = DisasterModelEvaluator()
-metrics = evaluator.evaluate_model_performance(X_test, y_test)
-```
-
-### 5. Dashboard
-
+### Local Deployment
 ```bash
-cd dashboard
-streamlit run app.py
+# Install system dependencies (Linux/Mac)
+sudo apt-get install libgl1-mesa-glx libglib2.0-0 libsm6 libxext6 libxrender-dev libgomp1
+
+# Run setup
+python setup_deployment.py
+
+# Start the app
+streamlit run streamlit_app.py
 ```
 
-## 📊 Data Sources
+## 📊 Model Performance
 
-### Weather Data
-- **Source**: Historical weather records
-- **Features**: Temperature, humidity, wind speed, pressure, visibility
-- **Records**: 96,429 observations
-- **Time Range**: Multi-year historical data
+### Machine Learning Model
+- **Algorithm**: RandomForest Classifier
+- **Accuracy**: 99.99%
+- **F1-Score**: 99.99%
+- **ROC-AUC**: 100%
+- **Features**: 138 engineered features
 
-### Social Media Data
-- **Source**: Disaster-related tweets
-- **Features**: Text content, sentiment, location
-- **Records**: 10,835 tweets
-- **Processing**: NLP preprocessing, sentiment analysis
+### Deep Learning Model
+- **Architecture**: ResNet50V2
+- **Accuracy**: 32.82%
+- **Classes**: 6 (Water, Fire, Land, Human, Infrastructure, Non-Damage)
+- **Input Size**: 224x224x3
+- **Parameters**: 24,746,758
 
-### Disaster Logs
-- **Source**: EM-DAT disaster database
-- **Features**: Disaster type, location, severity, casualties
-- **Records**: Historical disaster occurrences
-- **Categories**: Floods, earthquakes, cyclones, wildfires
+## 🔍 Usage Examples
 
-## 🎯 Key Insights
+### Location Prediction
+1. Select a city from the dropdown
+2. Enter weather conditions
+3. Click "Predict Disaster Risk"
+4. View results and interactive map
 
-### Weather Patterns
-- Humidity-related features are most predictive of extreme weather
-- Time-series features significantly improve prediction accuracy
-- Rolling statistics capture temporal patterns effectively
+### Satellite Image Analysis
+1. Upload a satellite image
+2. Wait for CNN processing
+3. View classification results
+4. See confidence scores
 
-### Model Performance
-- Random Forest outperforms Logistic Regression
-- Feature engineering provides substantial performance gains
-- Cross-validation confirms model stability
+### Tweet Analysis
+1. Enter tweet text or select sample
+2. Click "Analyze Tweet"
+3. View disaster relevance and sentiment
 
-### Deployment Readiness
-- Model achieves production-ready performance metrics
-- Dashboard provides user-friendly interface
-- Comprehensive evaluation validates model reliability
+## 🛠️ Development
 
-## 🔮 Future Enhancements
+### Adding New Features
+1. Create feature branch: `git checkout -b feature/new-feature`
+2. Implement changes
+3. Test thoroughly
+4. Submit pull request
 
-### Phase 9: Deep Learning Models
-- [ ] CNN for satellite imagery analysis
-- [ ] LSTM for time-series weather prediction
-- [ ] BERT for advanced tweet classification
-- [ ] Multi-modal fusion models
+### Model Training
+```bash
+# Train ML model
+python src/train_ml_full.py
 
-### Phase 10: Production Deployment
-- [ ] Docker containerization
-- [ ] Cloud deployment (AWS/Azure/GCP)
-- [ ] Real-time API endpoints
-- [ ] Monitoring and alerting system
-- [ ] A/B testing framework
+# Train CNN model
+python src/train_dl.py
 
-### Additional Features
+# Process satellite data
+python src/satellite_processor.py
+```
+
+## 📈 Future Enhancements
+
 - [ ] Real-time weather API integration
 - [ ] Mobile application
-- [ ] Alert notification system
-- [ ] Geographic visualization
-- [ ] Ensemble model optimization
-
-## 🛠️ Technical Stack
-
-### Core Technologies
-- **Python**: 3.8+
-- **Pandas**: Data manipulation
-- **NumPy**: Numerical computing
-- **Scikit-learn**: Machine learning
-- **Streamlit**: Web dashboard
-
-### Machine Learning
-- **Random Forest**: Primary classification model
-- **Logistic Regression**: Baseline model
-- **Feature Engineering**: Custom pipeline
-- **Cross-validation**: Model validation
-
-### Visualization
-- **Matplotlib**: Static plots
-- **Seaborn**: Statistical visualization
-- **Plotly**: Interactive charts
-- **Folium**: Geographic mapping
-
-### Development
-- **Git**: Version control
-- **Jupyter**: Interactive development
-- **Pytest**: Testing framework
-- **Black**: Code formatting
-
-## 📋 Testing
-
-Run the test suite:
-
-```bash
-# Test data loading
-python test_data_loading.py
-
-# Test ML training
-python test_ml_quick.py
-
-# Test model evaluation
-python test_model_evaluation.py
-
-# Test feature engineering
-python test_feature_engineering.py
-```
-
-## 📊 Generated Reports
-
-The system generates comprehensive reports in the `reports/` directory:
-
-- **Model Evaluation**: Performance metrics and analysis
-- **Feature Importance**: Top predictive features
-- **Visualizations**: Confusion matrix, ROC curves, feature importance plots
-- **Cross-validation**: Model stability assessment
+- [ ] Advanced CNN architectures
+- [ ] Multi-language support
+- [ ] Alert system integration
+- [ ] Cloud storage for models
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🙏 Acknowledgments
 
-- **Data Sources**: EM-DAT, NOAA, Kaggle
-- **Libraries**: Scikit-learn, Pandas, Streamlit
-- **Research**: Meteorological prediction literature
-- **Community**: Open source contributors
-
-## 📞 Contact
-
-For questions or support:
-- **Email**: [your-email@example.com]
-- **GitHub**: [your-github-profile]
-- **LinkedIn**: [your-linkedin-profile]
+- Streamlit for the amazing dashboard framework
+- TensorFlow/Keras for deep learning capabilities
+- Scikit-learn for machine learning tools
+- OpenCV for image processing
+- Folium for interactive maps
 
 ---
 
-**Note**: This system is designed for educational and research purposes. For production use in critical applications, additional validation and testing is recommended.
+**Status**: 🟢 **Ready for Deployment**
+
+Your Geo-DS project is fully prepared for both local development and Streamlit Cloud deployment!
