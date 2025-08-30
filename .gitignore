@@ -98,6 +98,28 @@ __pypackages__/
 celerybeat-schedule
 celerybeat.pid
 
+# Large data files for Streamlit deployment
+data/processed/satellite/X_*.npy
+data/processed/features_engineered.csv
+data/processed/target_engineered.csv
+data/processed/weather_cleaned.csv
+data/processed/tweets_cleaned.csv
+data/processed/disaster_cleaned.csv
+
+# Model files (keep only essential ones)
+models/best_model.joblib
+models/scaler.joblib
+models/feature_names.joblib
+models/ml/
+models/vectorizers/
+
+# Keep only the best models for deployment
+!models/best_model_full.joblib
+!models/feature_names_full.joblib
+!models/model_metadata_full.json
+!models/dl/cnn_resnet_satellite.h5
+!models/dl/best_satellite_model_info.json
+
 # SageMath parsed files
 *.sage.py
 
