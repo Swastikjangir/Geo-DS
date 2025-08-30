@@ -92,9 +92,14 @@ def load_models():
             print("✅ Loaded full dataset models")
         except:
             # Fallback to old models if full models don't exist
-            model = joblib.load(models_dir / "best_model.joblib")
-            feature_names = joblib.load(models_dir / "feature_names.joblib")
-            print("⚠️ Loaded sample dataset models")
+            try:
+                model = joblib.load(models_dir / "best_model.joblib")
+                feature_names = joblib.load(models_dir / "feature_names.joblib")
+                print("⚠️ Loaded sample dataset models")
+            except:
+                # If no models exist, return None and show setup message
+                print("❌ No models found. Please run training scripts first.")
+                return None, None, None
         
         return model, None, feature_names
     except Exception as e:
@@ -262,7 +267,7 @@ def make_weather_prediction(model, scaler, feature_names, weather_params):
             # For full dataset models, we don't need scaling
             input_scaled = input_features
         else:
-        input_scaled = scaler.transform(input_features)
+            input_scaled = scaler.transform(input_features)
         
         prediction = model.predict(input_scaled)[0]
         probability = model.predict_proba(input_scaled)[0][1]
@@ -465,20 +470,20 @@ def main():
                     }
                     
                     prediction, probability, features = make_weather_prediction(
-                    model, scaler, feature_names, weather_params
-                )
-            
-            if prediction is not None:
+                        model, scaler, feature_names, weather_params
+                    )
+                
+                if prediction is not None:
                     col_result1, col_result2 = st.columns(2)
-                
+                    
                     with col_result1:
-                    st.metric("Risk Level", "HIGH" if prediction == 1 else "LOW")
-                    st.metric("Probability", f"{probability:.2%}")
-                
+                        st.metric("Risk Level", "HIGH" if prediction == 1 else "LOW")
+                        st.metric("Probability", f"{probability:.2%}")
+                    
                     with col_result2:
-                    risk_color = "🔴" if prediction == 1 else "🟢"
-                    st.metric("Status", f"{risk_color} {'Extreme Weather Likely' if prediction == 1 else 'Normal Conditions'}")
-                
+                        risk_color = "🔴" if prediction == 1 else "🟢"
+                        st.metric("Status", f"{risk_color} {'Extreme Weather Likely' if prediction == 1 else 'Normal Conditions'}")
+                        
                         if prediction == 1:
                             if humidity > 0.8 and temperature > 25:
                                 disaster_type = "Flood"
@@ -493,11 +498,11 @@ def main():
                         
                         st.metric("Likely Disaster", disaster_type)
                     
-                if prediction == 1:
-                    st.markdown('<div class="prediction-high">⚠️ EXTREME WEATHER RISK DETECTED ⚠️</div>', unsafe_allow_html=True)
-                else:
-                    st.markdown('<div class="prediction-low">✅ Normal weather conditions</div>', unsafe_allow_html=True)
-                
+                    if prediction == 1:
+                        st.markdown('<div class="prediction-high">⚠️ EXTREME WEATHER RISK DETECTED ⚠️</div>', unsafe_allow_html=True)
+                    else:
+                        st.markdown('<div class="prediction-low">✅ Normal weather conditions</div>', unsafe_allow_html=True)
+                    
                     st.subheader("🗺️ Risk Map")
                     risk_map = create_risk_map(location, probability)
                     folium_static(risk_map, width=600, height=400)
@@ -710,7 +715,7 @@ def main():
                                         color=predictions[0],
                                         color_continuous_scale='RdYlGn_r'
                                     )
-                    st.plotly_chart(fig, use_container_width=True)
+                                    st.plotly_chart(fig, use_container_width=True)
     
                                 # Display result message
                                 if "water" in disaster_type.lower():
